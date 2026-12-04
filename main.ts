@@ -17,5 +17,14 @@ TIPS: 1) Medium-low heat stays golden, never brown. 2) Take it off while the top
 `;
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+
+// Validate the entry before writing: the make.fun gate requires
+// 1-1000 characters, and a silently written empty/overlong file would
+// fail the round with no useful error. Fail loudly instead.
+if (recipe.length < 1 || recipe.length > 1000) {
+  throw new Error(
+    `entry.txt must be 1-1000 characters, got ${recipe.length}`
+  );
+}
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), recipe, "utf8");
